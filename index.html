@@ -1,0 +1,2134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Taller de Motocicletas Charly | Revisión General y Preparación DEKRA
+    </title>
+    <meta
+      name="description"
+      content="Taller de Motocicletas Charly. Experiencia y conocimiento mecánico desde 1994. Revisión general, mantenimiento y preparación para DEKRA para motos y cuadraciclos."
+    />
+
+    <!-- Bootstrap 5 & Font Awesome -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-dark: #0d1117;
+        --bg-card: #161d26;
+        --bg-surface: #212b38;
+        --accent: #f97316;
+        --accent-hover: #ea580c;
+        --accent-soft: rgba(249, 115, 22, 0.14);
+        --success: #22c55e;
+        --warning: #eab308;
+        --danger: #ef4444;
+        --text-main: #f3f6fa;
+        --text-muted: #9aa7b8;
+        --border-subtle: rgba(255, 255, 255, 0.09);
+        --radius-lg: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .brand-font {
+        font-family: "Chakra Petch", sans-serif;
+        letter-spacing: 0.02em;
+      }
+
+      /* Navbar */
+      .navbar-custom {
+        background: rgba(13, 17, 23, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 0.75rem 0;
+      }
+
+      .brand-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), #c2410c);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.25rem;
+        box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+      }
+
+      .nav-link {
+        color: var(--text-muted) !important;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus {
+        color: var(--accent) !important;
+      }
+
+      /* Hero */
+      .hero-section {
+        position: relative;
+        padding: 5rem 0 4.2rem;
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(249, 115, 22, 0.18),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 10% 80%,
+            rgba(56, 189, 248, 0.08),
+            transparent 40%
+          ),
+          linear-gradient(180deg, #111720 0%, #0d1117 100%);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .since-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--accent-soft);
+        border: 1px solid rgba(249, 115, 22, 0.4);
+        color: #fdba74;
+        padding: 0.4rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 1rem 0;
+      }
+
+      .hero-title span {
+        color: var(--accent);
+      }
+
+      .btn-accent {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        padding: 0.8rem 1.45rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 22px rgba(249, 115, 22, 0.32);
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      .btn-accent:hover:not(:disabled) {
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(249, 115, 22, 0.45);
+      }
+
+      .btn-accent:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .btn-outline-light-custom {
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: var(--text-main);
+        font-weight: 600;
+        padding: 0.8rem 1.35rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        transition: all 0.2s;
+      }
+
+      .btn-outline-light-custom:hover {
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .hero-stat-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 1.35rem;
+      }
+
+      /* Section Styling */
+      .section-pad {
+        padding: 4.2rem 0;
+      }
+
+      .section-kicker {
+        color: var(--accent);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.35rem;
+      }
+
+      /* Service Cards */
+      .service-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        height: 100%;
+        transition:
+          transform 0.22s ease,
+          border-color 0.22s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(249, 115, 22, 0.45);
+      }
+
+      .service-visual {
+        height: 185px;
+        background: linear-gradient(135deg, #1b2430, #121820);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--border-subtle);
+        overflow: hidden;
+      }
+
+      .service-badge-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(13, 17, 23, 0.85);
+        border: 1px solid rgba(249, 115, 22, 0.45);
+        color: #fdba74;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+      }
+
+      /* DEKRA Checklist */
+      .dekra-box {
+        background: linear-gradient(145deg, #161f2b, #121821);
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+      }
+
+      .check-pill {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: all 0.18s;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .check-pill.flagged {
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.55);
+        color: #fecaca;
+      }
+
+      /* Appointment System */
+      .booking-wrapper {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 1.75rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      .step-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 0.92rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .step-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+      }
+
+      .choice-tile {
+        background: var(--bg-surface);
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 0.85rem 0.95rem;
+        cursor: pointer;
+        transition: all 0.18s;
+        text-align: left;
+        color: var(--text-main);
+        width: 100%;
+      }
+
+      .choice-tile:hover {
+        border-color: rgba(249, 115, 22, 0.5);
+        background: #273342;
+      }
+
+      .choice-tile.active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      /* Date & Slot Grid (14 días dinámicos) */
+      .date-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+        gap: 0.55rem;
+      }
+
+      .date-btn {
+        background: var(--bg-surface);
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 0.65rem 0.35rem;
+        text-align: center;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.16s;
+        position: relative;
+      }
+
+      .date-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+      }
+
+      .date-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .date-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+        background: rgba(239, 68, 68, 0.08);
+        border-color: rgba(239, 68, 68, 0.25);
+      }
+
+      .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+
+      @media (min-width: 576px) {
+        .slot-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .slot-btn {
+        background: var(--bg-surface);
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 0.8rem 0.5rem;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.16s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+      }
+
+      .slot-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: #273342;
+      }
+
+      .slot-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .slot-btn.taken {
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
+        cursor: not-allowed;
+      }
+
+      .slot-btn.blocked {
+        background: rgba(148, 163, 184, 0.08);
+        border-color: rgba(148, 163, 184, 0.22);
+        color: #94a3b8;
+        cursor: not-allowed;
+      }
+
+      .slot-status {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      /* Form Controls */
+      .form-control-dark {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+      }
+
+      .form-control-dark:focus {
+        background-color: #263241;
+        border-color: var(--accent);
+        color: #fff;
+        box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.22);
+      }
+
+      .form-control-dark::placeholder {
+        color: #7c8b9e;
+      }
+
+      /* Ticket Card */
+      .ticket-card {
+        background: linear-gradient(135deg, #1b2532, #141b24);
+        border: 1.5px dashed rgba(249, 115, 22, 0.65);
+        border-radius: 16px;
+        padding: 1.35rem;
+      }
+
+      .modal-content-dark {
+        background: #141b24;
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+      }
+
+      .badge-pendiente {
+        background: rgba(234, 179, 8, 0.18);
+        color: #fde047;
+        border: 1px solid rgba(234, 179, 8, 0.4);
+      }
+
+      .badge-confirmada {
+        background: rgba(34, 197, 94, 0.18);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+      }
+
+      .badge-completada {
+        background: rgba(56, 189, 248, 0.18);
+        color: #7dd3fc;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+      }
+
+      .badge-cancelada {
+        background: rgba(239, 68, 68, 0.18);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+      }
+
+      /* Live Sync Pill */
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        display: inline-block;
+        box-shadow: 0 0 8px #22c55e;
+      }
+
+      /* Floating WhatsApp */
+      .wa-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1030;
+        background: #25d366;
+        color: #fff;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        text-decoration: none;
+        transition: transform 0.2s;
+      }
+
+      .wa-float:hover {
+        color: #fff;
+        transform: scale(1.08);
+      }
+
+      /* Footer Josbrevar07 */
+      .footer-josbrevar {
+        background: #090c10;
+        border-top: 1px solid var(--border-subtle);
+        padding: 3rem 0 2rem;
+      }
+
+      .social-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .social-pill:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 576px) {
+        .hero-section {
+          padding: 4.2rem 0 3rem;
+        }
+        .booking-wrapper {
+          padding: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+          href="#inicio"
+        >
+          <span class="brand-badge"><i class="fas fa-motorcycle"></i></span>
+          <span class="brand-font fs-5"
+            >TALLER <span style="color: var(--accent)">CHARLY</span></span
+          >
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Menú"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul
+            class="navbar-nav ms-auto align-items-lg-center gap-lg-3 mt-3 mt-lg-0"
+          >
+            <li class="nav-item">
+              <a class="nav-link" href="#servicios">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#chequeo-dekra">Chequeo DEKRA</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#agendar">Agendar Cita</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto">Contacto</a>
+            </li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <a class="btn btn-accent btn-sm px-3 py-2" href="#agendar">
+                <i class="fas fa-calendar-check me-1"></i> Reservar Espacio
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="inicio" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="since-pill">
+              <i class="fas fa-wrench"></i> Experiencia mecánica desde 1994
+            </div>
+            <h1 class="hero-title">
+              Taller de Motocicletas <span>Charly</span>
+            </h1>
+            <p class="lead text-light opacity-90 mb-2 fw-semibold">
+              Su motocicleta en buenas manos.
+            </p>
+            <p class="text-secondary mb-4" style="max-width: 580px">
+              Más de tres décadas brindando mantenimiento honesto, diagnóstico
+              preciso y preparación integral para revisión técnica DEKRA en
+              motocicletas y cuadraciclos. ¡Estamos para servirle!
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#agendar" class="btn btn-accent">
+                <i class="fas fa-calendar-plus me-2"></i> Agendar Revisión
+              </a>
+              <a
+                href="https://wa.me/50683213420?text=Hola%20Charly,%20quisiera%20hacer%20una%20consulta%20sobre%20mi%20moto."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-light-custom"
+              >
+                <i class="fab fa-whatsapp text-success me-2"></i> (+506) 8321
+                3420
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-stat-card">
+              <div
+                class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-secondary border-opacity-25"
+              >
+                <div>
+                  <span class="text-secondary small d-block"
+                    ><span class="live-dot me-1"></span> Agenda en tiempo
+                    real</span
+                  >
+                  <strong
+                    class="fs-5 brand-font text-white"
+                    id="heroAvailabilityBadge"
+                    >Sincronizando espacios...</strong
+                  >
+                </div>
+                <div class="brand-badge">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+              </div>
+              <div class="row g-3 text-center">
+                <div class="col-6">
+                  <div
+                    class="p-3 rounded-3"
+                    style="background: var(--bg-surface)"
+                  >
+                    <i
+                      class="fas fa-motorcycle fs-3 mb-2"
+                      style="color: var(--accent)"
+                    ></i>
+                    <div class="fw-bold small">Motocicletas</div>
+                    <div class="text-secondary" style="font-size: 0.78rem">
+                      Todas las cilindradas
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div
+                    class="p-3 rounded-3"
+                    style="background: var(--bg-surface)"
+                  >
+                    <i
+                      class="fas fa-truck-monster fs-3 mb-2"
+                      style="color: var(--accent)"
+                    ></i>
+                    <div class="fw-bold small">Cuadraciclos</div>
+                    <div class="text-secondary" style="font-size: 0.78rem">
+                      Revisión y DEKRA
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="mt-3 p-3 rounded-3 d-flex align-items-center gap-3"
+                style="
+                  background: rgba(34, 197, 94, 0.1);
+                  border: 1px solid rgba(34, 197, 94, 0.25);
+                "
+              >
+                <i class="fas fa-shield-alt text-success fs-4"></i>
+                <div class="small">
+                  <strong class="text-white d-block"
+                    >Taller responsable y honesto</strong
+                  >
+                  <span class="text-secondary"
+                    >Diagnóstico claro antes de cambiar cualquier
+                    repuesto.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section-pad">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-kicker">Lo que hacemos</div>
+          <h2 class="display-6 fw-bold">Nuestros Servicios</h2>
+          <p class="text-secondary mx-auto" style="max-width: 600px">
+            Atención personalizada con criterio mecánico de más de 30 años para
+            que ruede seguro y sin contratiempos.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="service-card">
+              <div class="service-visual">
+                <span class="service-badge-tag"
+                  ><i class="fas fa-tools me-1"></i> Mecánica Integral</span
+                >
+                <svg
+                  width="130"
+                  height="130"
+                  viewBox="0 0 120 120"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-label="Revisión de Motocicleta"
+                >
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="rgba(249,115,22,0.12)"
+                    stroke="#f97316"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="34"
+                    cy="78"
+                    r="14"
+                    stroke="#f3f6fa"
+                    stroke-width="4"
+                  />
+                  <circle
+                    cx="88"
+                    cy="78"
+                    r="14"
+                    stroke="#f3f6fa"
+                    stroke-width="4"
+                  />
+                  <path
+                    d="M34 78L52 54H72L88 78M52 54L46 42H38M72 54L78 40H86"
+                    stroke="#f97316"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h3 class="h4 fw-bold mb-2">Revisión General</h3>
+                <p class="text-secondary mb-3">
+                  Mantenimiento preventivo y correctivo para motocicletas.
+                  Revisión profunda y responsable de todos los sistemas
+                  mecánicos y eléctricos.
+                </p>
+                <ul class="list-unstyled small text-light opacity-90 mb-4">
+                  <li class="mb-1">
+                    <i class="fas fa-check text-success me-2"></i>Cambio de
+                    aceite, filtros, bujía y kit de arrastre
+                  </li>
+                  <li class="mb-1">
+                    <i class="fas fa-check text-success me-2"></i>Carburación,
+                    inyección y sincronización de motor
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Sistema
+                    eléctrico, carga de batería y suspensión
+                  </li>
+                </ul>
+                <button
+                  type="button"
+                  class="btn btn-outline-light-custom btn-sm mt-auto align-self-start"
+                  onclick="preselectService('Revisión General')"
+                >
+                  Agendar Revisión General
+                  <i class="fas fa-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="service-card">
+              <div class="service-visual">
+                <span class="service-badge-tag"
+                  ><i class="fas fa-clipboard-check me-1"></i> Cero
+                  Rechazos</span
+                >
+                <svg
+                  width="130"
+                  height="130"
+                  viewBox="0 0 120 120"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-label="Preparación para DEKRA"
+                >
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="rgba(34,197,94,0.12)"
+                    stroke="#22c55e"
+                    stroke-width="2"
+                  />
+                  <rect
+                    x="34"
+                    y="28"
+                    width="52"
+                    height="64"
+                    rx="8"
+                    stroke="#f3f6fa"
+                    stroke-width="3.5"
+                  />
+                  <path
+                    d="M46 52L55 61L75 41"
+                    stroke="#22c55e"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="46"
+                    y1="74"
+                    x2="74"
+                    y2="74"
+                    stroke="#f97316"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h3 class="h4 fw-bold mb-2">Preparación para DEKRA</h3>
+                <p class="text-secondary mb-3">
+                  Ajuste de frenos, medición de gases, alineación de luces y
+                  revisión de llantas para cuadraciclos y motos. Garantizamos
+                  que su vehículo esté listo para la inspección.
+                </p>
+                <ul class="list-unstyled small text-light opacity-90 mb-4">
+                  <li class="mb-1">
+                    <i class="fas fa-check text-success me-2"></i>Eficiencia y
+                    balance de frenos delantero y trasero
+                  </li>
+                  <li class="mb-1">
+                    <i class="fas fa-check text-success me-2"></i>Control de
+                    emisiones de gases y escape
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Alineación de
+                    luz principal, direccionales y desgaste de llantas
+                  </li>
+                </ul>
+                <button
+                  type="button"
+                  class="btn btn-outline-light-custom btn-sm mt-auto align-self-start"
+                  onclick="preselectService('Preparación para DEKRA')"
+                >
+                  Agendar Preparación DEKRA
+                  <i class="fas fa-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTO-CHEQUEO PRE-DEKRA INTERACTIVO -->
+    <section id="chequeo-dekra" class="pb-5">
+      <div class="container">
+        <div class="dekra-box">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+              <span class="badge bg-warning text-dark fw-bold mb-2"
+                >Herramienta Rápida</span
+              >
+              <h3 class="h4 fw-bold">¿Va para DEKRA pronto?</h3>
+              <p class="text-secondary small mb-3">
+                Marque los puntos en los que tiene duda o nota fallas en su moto
+                o cuadraciclo. Los enviaremos directo a su boleta de cita para
+                que Charly los revise primero.
+              </p>
+              <button
+                type="button"
+                class="btn btn-accent btn-sm"
+                onclick="sendChecklistToBooking()"
+              >
+                <i class="fas fa-share-square me-1"></i> Pasar puntos a mi cita
+              </button>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-2" id="dekraChecklistGrid">
+                <div class="col-sm-6">
+                  <div
+                    class="check-pill"
+                    data-item="Frenos esponjosos o gastados"
+                    onclick="toggleDekraItem(this)"
+                  >
+                    <span class="small fw-semibold"
+                      ><i class="fas fa-compact-disc me-2 text-warning"></i
+                      >Frenos y pastillas</span
+                    >
+                    <span class="badge bg-secondary">Revisar</span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div
+                    class="check-pill"
+                    data-item="Alineación de luz / direccionales"
+                    onclick="toggleDekraItem(this)"
+                  >
+                    <span class="small fw-semibold"
+                      ><i class="fas fa-lightbulb me-2 text-warning"></i>Luces y
+                      direccionales</span
+                    >
+                    <span class="badge bg-secondary">Revisar</span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div
+                    class="check-pill"
+                    data-item="Medición de gases / carburación"
+                    onclick="toggleDekraItem(this)"
+                  >
+                    <span class="small fw-semibold"
+                      ><i class="fas fa-smog me-2 text-warning"></i>Gases y
+                      escape</span
+                    >
+                    <span class="badge bg-secondary">Revisar</span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div
+                    class="check-pill"
+                    data-item="Estado de llantas y presión"
+                    onclick="toggleDekraItem(this)"
+                  >
+                    <span class="small fw-semibold"
+                      ><i class="fas fa-ring me-2 text-warning"></i>Labrado de
+                      llantas</span
+                    >
+                    <span class="badge bg-secondary">Revisar</span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div
+                    class="check-pill"
+                    data-item="Espejos, pito o placa"
+                    onclick="toggleDekraItem(this)"
+                  >
+                    <span class="small fw-semibold"
+                      ><i class="fas fa-volume-up me-2 text-warning"></i
+                      >Espejos, pito y placa</span
+                    >
+                    <span class="badge bg-secondary">Revisar</span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div
+                    class="check-pill"
+                    data-item="Fugas de aceite o suspensión"
+                    onclick="toggleDekraItem(this)"
+                  >
+                    <span class="small fw-semibold"
+                      ><i class="fas fa-oil-can me-2 text-warning"></i>Fugas o
+                      suspensión</span
+                    >
+                    <span class="badge bg-secondary">Revisar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMA DE CITAS -->
+    <section
+      id="agendar"
+      class="section-pad border-top border-secondary border-opacity-25"
+    >
+      <div class="container">
+        <div
+          class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"
+        >
+          <div>
+            <div class="section-kicker">
+              Agenda Automática en Línea (Próximos 14 Días)
+            </div>
+            <h2 class="display-6 fw-bold mb-1">Reserve su Cita en el Taller</h2>
+            <p class="text-secondary mb-0">
+              Turnos diarios a las
+              <strong>8:00 AM, 10:00 AM, 1:00 PM y 3:00 PM</strong>. Las fechas
+              cerradas se actualizan en tiempo real para evitar malentendidos.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-info"
+              data-bs-toggle="modal"
+              data-bs-target="#lookupModal"
+            >
+              <i class="fas fa-search me-1"></i> Consultar mi Boleta
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="firebaseConfigAlert"
+          class="alert alert-warning small d-none mb-4"
+        >
+          <i class="fas fa-exclamation-triangle me-1"></i>
+          <strong>Modo de prueba local:</strong> Pegue su URL de Firebase en
+          <code>FIREBASE_DB_URL</code> dentro de <code>index.html</code> y
+          <code>panel-charly.html</code> para activar la sincronización en vivo
+          entre todos los dispositivos.
+        </div>
+
+        <div class="booking-wrapper">
+          <div class="row g-4">
+            <!-- Columna Izquierda: Pasos 1 y 2 -->
+            <div class="col-lg-7">
+              <!-- PASO 1 -->
+              <div class="mb-4">
+                <div class="step-indicator">
+                  <span class="step-num">1</span> Vehículo y Servicio Requerido
+                </div>
+                <div class="row g-2 mb-3" id="vehicleTypeGroup">
+                  <div class="col-4">
+                    <button
+                      type="button"
+                      class="choice-tile active text-center"
+                      data-vehicle="Motocicleta"
+                      onclick="selectVehicle(this)"
+                    >
+                      <i
+                        class="fas fa-motorcycle d-block fs-5 mb-1"
+                        style="color: var(--accent)"
+                      ></i>
+                      <span class="small fw-bold">Motocicleta</span>
+                    </button>
+                  </div>
+                  <div class="col-4">
+                    <button
+                      type="button"
+                      class="choice-tile text-center"
+                      data-vehicle="Cuadraciclo"
+                      onclick="selectVehicle(this)"
+                    >
+                      <i
+                        class="fas fa-truck-monster d-block fs-5 mb-1"
+                        style="color: var(--accent)"
+                      ></i>
+                      <span class="small fw-bold">Cuadraciclo</span>
+                    </button>
+                  </div>
+                  <div class="col-4">
+                    <button
+                      type="button"
+                      class="choice-tile text-center"
+                      data-vehicle="Scooter / Trabajo"
+                      onclick="selectVehicle(this)"
+                    >
+                      <i
+                        class="fas fa-biking d-block fs-5 mb-1"
+                        style="color: var(--accent)"
+                      ></i>
+                      <span class="small fw-bold">Scooter / Trabajo</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="row g-2" id="serviceTypeGroup">
+                  <div class="col-sm-6">
+                    <button
+                      type="button"
+                      class="choice-tile active"
+                      data-service="Revisión General"
+                      onclick="selectServiceTile(this)"
+                    >
+                      <div class="fw-bold small">
+                        <i class="fas fa-wrench me-1 text-warning"></i> Revisión
+                        General
+                      </div>
+                      <div class="text-secondary" style="font-size: 0.76rem">
+                        Mantenimiento mecánico y eléctrico
+                      </div>
+                    </button>
+                  </div>
+                  <div class="col-sm-6">
+                    <button
+                      type="button"
+                      class="choice-tile"
+                      data-service="Preparación para DEKRA"
+                      onclick="selectServiceTile(this)"
+                    >
+                      <div class="fw-bold small">
+                        <i class="fas fa-clipboard-check me-1 text-success"></i>
+                        Preparación para DEKRA
+                      </div>
+                      <div class="text-secondary" style="font-size: 0.76rem">
+                        Frenos, gases, luces y llantas
+                      </div>
+                    </button>
+                  </div>
+                  <div class="col-sm-6">
+                    <button
+                      type="button"
+                      class="choice-tile"
+                      data-service="Cambio de Aceite y Frenos"
+                      onclick="selectServiceTile(this)"
+                    >
+                      <div class="fw-bold small">
+                        <i class="fas fa-oil-can me-1 text-info"></i> Aceite,
+                        Frenos o Arrastre
+                      </div>
+                      <div class="text-secondary" style="font-size: 0.76rem">
+                        Servicio rápido preventivo
+                      </div>
+                    </button>
+                  </div>
+                  <div class="col-sm-6">
+                    <button
+                      type="button"
+                      class="choice-tile"
+                      data-service="Diagnóstico de Falla"
+                      onclick="selectServiceTile(this)"
+                    >
+                      <div class="fw-bold small">
+                        <i class="fas fa-bolt me-1 text-danger"></i> Diagnóstico
+                        de Falla
+                      </div>
+                      <div class="text-secondary" style="font-size: 0.76rem">
+                        Motor, arranque o sistema eléctrico
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 2 -->
+              <div>
+                <div class="step-indicator">
+                  <span class="step-num">2</span> Elija Fecha y Hora Disponible
+                </div>
+                <div
+                  class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2"
+                >
+                  <label class="small text-secondary fw-semibold mb-0"
+                    >Calendario en línea (2 semanas):</label
+                  >
+                  <span class="small text-secondary"
+                    ><span class="text-danger fw-bold">Cerrado</span> = Fecha no
+                    disponible</span
+                  >
+                </div>
+                <div class="date-strip mb-3" id="dateStrip"></div>
+
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <label class="small text-secondary fw-semibold mb-0"
+                    >Horarios para
+                    <span id="selectedDateLabel" class="text-white"></span
+                    >:</label
+                  >
+                  <span class="small text-secondary"
+                    ><i
+                      class="fas fa-circle text-success me-1"
+                      style="font-size: 0.55rem"
+                    ></i
+                    >Disponible</span
+                  >
+                </div>
+                <div
+                  id="dayNoteBanner"
+                  class="alert alert-warning py-2 px-3 small d-none mb-2"
+                ></div>
+                <div class="slot-grid" id="slotGrid"></div>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Paso 3 y Confirmación -->
+            <div class="col-lg-5">
+              <div
+                class="p-3 p-md-4 rounded-4 h-100"
+                style="
+                  background: #111720;
+                  border: 1px solid var(--border-subtle);
+                "
+              >
+                <div class="step-indicator">
+                  <span class="step-num">3</span> Datos del Cliente y Moto
+                </div>
+
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold"
+                      >Nombre completo *</label
+                    >
+                    <input
+                      type="text"
+                      id="clientName"
+                      class="form-control form-control-dark"
+                      placeholder="Ej. Carlos Mora"
+                      required
+                    />
+                  </div>
+
+                  <div class="row g-2 mb-3">
+                    <div class="col-sm-6">
+                      <label class="form-label small fw-semibold"
+                        >Teléfono / WhatsApp *</label
+                      >
+                      <input
+                        type="tel"
+                        id="clientPhone"
+                        class="form-control form-control-dark"
+                        placeholder="Ej. 8888-8888"
+                        required
+                      />
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label small fw-semibold"
+                        >Placa (Opcional)</label
+                      >
+                      <input
+                        type="text"
+                        id="clientPlate"
+                        class="form-control form-control-dark"
+                        placeholder="Ej. MOT-12345"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold"
+                      >Marca, Modelo y Cilindraje *</label
+                    >
+                    <input
+                      type="text"
+                      id="clientBike"
+                      class="form-control form-control-dark"
+                      placeholder="Ej. Yamaha YBR 125 / Honda XR 150"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold"
+                      >Detalles o síntomas (Opcional)</label
+                    >
+                    <textarea
+                      id="clientNotes"
+                      rows="2"
+                      class="form-control form-control-dark"
+                      placeholder="Indique si tiene cita en DEKRA, ruidos, ajuste de frenos, etc."
+                    ></textarea>
+                  </div>
+
+                  <div
+                    class="p-3 rounded-3 mb-3"
+                    style="
+                      background: var(--bg-surface);
+                      border: 1px solid var(--border-subtle);
+                    "
+                  >
+                    <div class="small text-secondary">
+                      Resumen seleccionado:
+                    </div>
+                    <div class="fw-bold text-white" id="bookingSummaryText">
+                      Seleccione una fecha y hora
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    id="submitBookingBtn"
+                    class="btn btn-accent w-100 py-2"
+                  >
+                    <i class="fas fa-check-circle me-2"></i> Confirmar Reserva
+                    en Línea
+                  </button>
+                </form>
+
+                <!-- Resultado de Cita Creada -->
+                <div
+                  id="bookingConfirmationBox"
+                  class="ticket-card mt-3 d-none"
+                >
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-2"
+                  >
+                    <span class="badge badge-pendiente px-2 py-1"
+                      >Registrada en Agenda</span
+                    >
+                    <strong
+                      class="brand-font text-warning"
+                      id="ticketCodeDisplay"
+                      >#CH-0000</strong
+                    >
+                  </div>
+                  <p
+                    class="small text-light mb-3"
+                    id="ticketDetailsDisplay"
+                  ></p>
+                  <div class="d-grid gap-2">
+                    <a
+                      id="ticketWhatsappBtn"
+                      href="#"
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-success btn-sm fw-bold"
+                    >
+                      <i class="fab fa-whatsapp me-1"></i> Avisar a Charly por
+                      WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      id="ticketCalendarBtn"
+                      class="btn btn-outline-light-custom btn-sm"
+                    >
+                      <i class="fas fa-calendar-plus me-1 text-warning"></i>
+                      Guardar Recordatorio en mi Teléfono
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section
+      id="contacto"
+      class="section-pad border-top border-secondary border-opacity-25"
+    >
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="section-kicker">Atención Directa</div>
+            <h2 class="display-6 fw-bold mb-2">Estamos a su servicio</h2>
+            <p class="text-secondary mb-4">
+              Taller responsable, honesto y con amplio conocimiento. Escríbanos
+              o llámenos para coordinar la revisión de su motocicleta o
+              cuadraciclo.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a href="tel:+50683213420" class="btn btn-outline-light-custom">
+                <i class="fas fa-phone-alt me-2 text-warning"></i> (+506) 8321
+                3420
+              </a>
+              <a
+                href="https://wa.me/50683213420?text=Hola%20Taller%20Charly,%20necesito%20informaci%C3%B3n%20para%20revisar%20mi%20motocicleta."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-accent"
+              >
+                <i class="fab fa-whatsapp me-2"></i> Enviar Mensaje
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-stat-card">
+              <h4 class="h5 fw-bold mb-3">
+                <i class="fas fa-clock text-warning me-2"></i>Horario Habitual
+                del Taller
+              </h4>
+              <div
+                id="publicScheduleSummary"
+                class="small text-secondary"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-josbrevar">
+      <div class="container">
+        <div
+          class="row align-items-center g-3 pb-4 border-bottom border-secondary border-opacity-25"
+        >
+          <div class="col-12 text-center text-md-start">
+            <p class="mb-1 fw-semibold text-white">
+              © 2026 Taller de Motocicletas Charly. Todos los derechos
+              reservados.
+            </p>
+            <p class="small text-secondary mb-0">
+              Página web elaborada y diseñada en
+              <strong>Santiago de Puriscal, San José, Costa Rica.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3"
+        >
+          <div class="small text-secondary">
+            Designed by
+            <a
+              href="https://clases-de-manejo-personalizadas.com/"
+              target="_blank"
+              rel="noopener"
+              class="text-warning fw-bold text-decoration-none"
+              >Josbrevar07</a
+            >
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <a
+              class="social-pill"
+              href="https://wa.me/50686917316"
+              target="_blank"
+              rel="noopener"
+              title="WhatsApp Josbrevar07"
+              aria-label="WhatsApp"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+            <a
+              class="social-pill"
+              href="https://www.instagram.com/josbrevar07"
+              target="_blank"
+              rel="noopener"
+              title="Instagram @josbrevar07"
+              aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              class="social-pill"
+              href="https://www.facebook.com/josue.brenesvargas"
+              target="_blank"
+              rel="noopener"
+              title="Facebook Josué Brenes"
+              aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a
+              class="social-pill"
+              href="https://www.youtube.com/@josbrevar0773"
+              target="_blank"
+              rel="noopener"
+              title="YouTube @josbrevar0773"
+              aria-label="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a
+              class="social-pill"
+              href="https://clases-de-manejo-personalizadas.com/"
+              target="_blank"
+              rel="noopener"
+              title="Sitio Web Josbrevar07"
+              aria-label="Sitio Web"
+              ><i class="fas fa-globe"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP CHARLY -->
+    <a
+      class="wa-float"
+      href="https://wa.me/50683213420?text=Hola%20Charly,%20le%20escribo%20desde%20la%20p%C3%A1gina%20web%20del%20taller."
+      target="_blank"
+      rel="noopener"
+      aria-label="Contactar por WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- MODAL CONSULTAR BOLETA (CLIENTE) -->
+    <div class="modal fade" id="lookupModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-dark">
+          <div class="modal-header border-secondary border-opacity-25">
+            <h5 class="modal-title brand-font fw-bold">
+              <i class="fas fa-ticket-alt text-warning me-2"></i>Consultar mi
+              Cita en Línea
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-secondary">
+              Ingrese su número de boleta (ej. <strong>CH-4821</strong>) o su
+              teléfono para verificar el estado de su cita en vivo.
+            </p>
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                id="lookupQueryInput"
+                class="form-control form-control-dark"
+                placeholder="CH-0000 o teléfono"
+                onkeyup="if (event.key === 'Enter') searchClientTicket();"
+              />
+              <button
+                type="button"
+                class="btn btn-accent"
+                onclick="searchClientTicket()"
+              >
+                Buscar
+              </button>
+            </div>
+            <div id="lookupResultBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // =========================================================================
+      // PEGUE AQUÍ SU URL DE FIREBASE REALTIME DATABASE (Ejemplo: https://taller-charly-default-rtdb.firebaseio.com)
+      // =========================================================================
+      const FIREBASE_DB_URL =
+        "https://taller-charly-default-rtdb.firebaseio.com";
+
+      const WORKSHOP_PHONE = "50683213420";
+      const FALLBACK_STORAGE = {
+        APPTS: "charly_live_appts_fallback",
+        CONFIG: "charly_live_config_fallback",
+      };
+
+      const DAY_NAMES = [
+        "Domingo",
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado",
+      ];
+      const MONTH_SHORT = [
+        "Ene",
+        "Feb",
+        "Mar",
+        "Abr",
+        "May",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dic",
+      ];
+
+      const DEFAULT_CONFIG = {
+        workDays: [1, 2, 3, 4, 5, 6],
+        slots: ["8:00 AM", "10:00 AM", "1:00 PM", "3:00 PM"],
+        blocked: [],
+      };
+
+      let config = structuredClone(DEFAULT_CONFIG);
+      let appointments = [];
+      let bookingState = {
+        vehicle: "Motocicleta",
+        service: "Revisión General",
+        date: "",
+        time: "",
+      };
+
+      function isFirebaseConfigured() {
+        return (
+          FIREBASE_DB_URL &&
+          FIREBASE_DB_URL.startsWith("https://") &&
+          !FIREBASE_DB_URL.includes("PEGA_AQUI")
+        );
+      }
+
+      function cleanDbUrl() {
+        return FIREBASE_DB_URL.replace(/\/+$/, "");
+      }
+
+      // =========================================================================
+      // INICIALIZACIÓN Y SINCRONIZACIÓN AUTOMÁTICA EN VIVO
+      // =========================================================================
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!isFirebaseConfigured()) {
+          document
+            .getElementById("firebaseConfigAlert")
+            .classList.remove("d-none");
+        }
+        await syncFromCloud();
+        // Actualiza automáticamente cada 12 segundos para reflejar bloqueos o reservas de otros usuarios
+        setInterval(syncFromCloud, 12000);
+      });
+
+      async function syncFromCloud() {
+        if (isFirebaseConfigured()) {
+          try {
+            const [cfgRes, apptsRes] = await Promise.all([
+              fetch(`${cleanDbUrl()}/config.json`),
+              fetch(`${cleanDbUrl()}/appointments.json`),
+            ]);
+            const cloudCfg = await cfgRes.json();
+            const cloudAppts = await apptsRes.json();
+
+            if (cloudCfg && Array.isArray(cloudCfg.workDays)) {
+              config = {
+                workDays: cloudCfg.workDays,
+                slots: Array.isArray(cloudCfg.slots)
+                  ? cloudCfg.slots
+                  : DEFAULT_CONFIG.slots,
+                blocked: Array.isArray(cloudCfg.blocked)
+                  ? cloudCfg.blocked
+                  : [],
+              };
+            }
+
+            if (cloudAppts && typeof cloudAppts === "object") {
+              appointments = Object.values(cloudAppts).filter(Boolean);
+            } else {
+              appointments = [];
+            }
+          } catch (err) {
+            console.warn("Error sincronizando con Firebase:", err);
+          }
+        } else {
+          try {
+            const localCfg = localStorage.getItem(FALLBACK_STORAGE.CONFIG);
+            const localAppts = localStorage.getItem(FALLBACK_STORAGE.APPTS);
+            if (localCfg)
+              config = { ...DEFAULT_CONFIG, ...JSON.parse(localCfg) };
+            if (localAppts) appointments = JSON.parse(localAppts);
+          } catch {}
+        }
+
+        renderPublicScheduleSummary();
+        renderDateStrip();
+        updateBookingSummary();
+      }
+
+      // =========================================================================
+      // SERVICIOS Y AUTO-CHEQUEO PRE-DEKRA
+      // =========================================================================
+      function preselectService(serviceName) {
+        document
+          .querySelectorAll("#serviceTypeGroup .choice-tile")
+          .forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.service === serviceName);
+          });
+        bookingState.service = serviceName;
+        updateBookingSummary();
+        document
+          .getElementById("agendar")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function toggleDekraItem(el) {
+        el.classList.toggle("flagged");
+        const badge = el.querySelector(".badge");
+        badge.className = el.classList.contains("flagged")
+          ? "badge bg-danger"
+          : "badge bg-secondary";
+      }
+
+      function sendChecklistToBooking() {
+        const flagged = Array.from(
+          document.querySelectorAll("#dekraChecklistGrid .check-pill.flagged"),
+        ).map((el) => el.dataset.item);
+        const notesInput = document.getElementById("clientNotes");
+        notesInput.value =
+          flagged.length > 0
+            ? "Puntos DEKRA a revisar: " + flagged.join(", ") + "."
+            : "Revisión preventiva completa para inspección DEKRA.";
+        preselectService("Preparación para DEKRA");
+      }
+
+      // =========================================================================
+      // CALENDARIO DE 2 SEMANAS (14 DÍAS DESDE HOY)
+      // =========================================================================
+      function selectVehicle(btn) {
+        document
+          .querySelectorAll("#vehicleTypeGroup .choice-tile")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        bookingState.vehicle = btn.dataset.vehicle;
+        updateBookingSummary();
+      }
+
+      function selectServiceTile(btn) {
+        document
+          .querySelectorAll("#serviceTypeGroup .choice-tile")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        bookingState.service = btn.dataset.service;
+        updateBookingSummary();
+      }
+
+      function formatIsoDate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatFriendlyDate(isoStr) {
+        const [y, m, d] = isoStr.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        return `${DAY_NAMES[dt.getDay()]} ${d} ${MONTH_SHORT[m - 1]}`;
+      }
+
+      function getNext14Days() {
+        const list = [];
+        const today = new Date();
+        for (let i = 0; i < 14; i++) {
+          const dt = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate() + i,
+          );
+          list.push({
+            dateObj: dt,
+            iso: formatIsoDate(dt),
+            dow: dt.getDay(),
+            isToday: i === 0,
+          });
+        }
+        return list;
+      }
+
+      function isDayClosed(isoStr, dayOfWeek) {
+        if (!config.workDays.includes(dayOfWeek)) return true;
+        return config.blocked.some(
+          (b) => b.date === isoStr && b.time === "ALL",
+        );
+      }
+
+      function countAvailableSlotsForDay(isoStr, dow) {
+        if (isDayClosed(isoStr, dow)) return 0;
+        let free = 0;
+        config.slots.forEach((timeStr) => {
+          const blockedSlot = config.blocked.some(
+            (b) =>
+              b.date === isoStr && (b.time === "ALL" || b.time === timeStr),
+          );
+          const takenSlot = appointments.some(
+            (a) =>
+              a.date === isoStr &&
+              a.time === timeStr &&
+              (a.status === "PENDIENTE" || a.status === "CONFIRMADA"),
+          );
+          if (!blockedSlot && !takenSlot) free++;
+        });
+        return free;
+      }
+
+      function renderDateStrip() {
+        const strip = document.getElementById("dateStrip");
+        strip.innerHTML = "";
+        const days = getNext14Days();
+        let firstAvailableIso = "";
+        let totalOpenSlots = 0;
+
+        days.forEach((item) => {
+          const closed = isDayClosed(item.iso, item.dow);
+          const freeCount = countAvailableSlotsForDay(item.iso, item.dow);
+          totalOpenSlots += freeCount;
+
+          if (!closed && freeCount > 0 && !firstAvailableIso) {
+            firstAvailableIso = item.iso;
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "date-btn";
+          btn.disabled = closed;
+          btn.dataset.iso = item.iso;
+
+          let subLabel = `${freeCount} lib.`;
+          if (closed) subLabel = "Cerrado";
+          else if (freeCount === 0) subLabel = "Lleno";
+
+          btn.innerHTML = `
+            <div style="font-size:0.7rem; text-transform:uppercase; opacity:0.85;">${item.isToday ? "Hoy" : DAY_NAMES[item.dow].slice(0, 3)}</div>
+            <div class="fw-bold fs-6">${item.dateObj.getDate()} ${MONTH_SHORT[item.dateObj.getMonth()]}</div>
+            <div style="font-size:0.65rem; color:${closed ? "#fca5a5" : freeCount > 0 ? "#86efac" : "#fde047"}; font-weight:700;">${subLabel}</div>
+          `;
+          btn.onclick = () => {
+            bookingState.time = "";
+            selectDate(item.iso);
+          };
+          strip.appendChild(btn);
+        });
+
+        const heroBadge = document.getElementById("heroAvailabilityBadge");
+        if (heroBadge) {
+          heroBadge.textContent = `${totalOpenSlots} espacios disponibles (14 días)`;
+        }
+
+        if (
+          !bookingState.date ||
+          isDayClosed(
+            bookingState.date,
+            new Date(bookingState.date + "T12:00:00").getDay(),
+          )
+        ) {
+          bookingState.date = firstAvailableIso || days[0].iso;
+        }
+        selectDate(bookingState.date, true);
+      }
+
+      function selectDate(iso, preserveTime = false) {
+        bookingState.date = iso;
+        if (!preserveTime) bookingState.time = "";
+
+        document.querySelectorAll("#dateStrip .date-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.iso === iso);
+        });
+        document.getElementById("selectedDateLabel").textContent =
+          formatFriendlyDate(iso);
+
+        const dayBlock = config.blocked.find(
+          (b) => b.date === iso && b.time === "ALL",
+        );
+        const banner = document.getElementById("dayNoteBanner");
+        if (dayBlock && dayBlock.note) {
+          banner.textContent = `Aviso del taller: ${dayBlock.note}`;
+          banner.classList.remove("d-none");
+        } else {
+          banner.classList.add("d-none");
+        }
+
+        renderSlotsForDate(iso);
+        updateBookingSummary();
+      }
+
+      function renderSlotsForDate(iso) {
+        const grid = document.getElementById("slotGrid");
+        grid.innerHTML = "";
+
+        config.slots.forEach((timeStr) => {
+          const blockRule = config.blocked.find(
+            (b) => b.date === iso && (b.time === "ALL" || b.time === timeStr),
+          );
+          const existingAppt = appointments.find(
+            (a) =>
+              a.date === iso &&
+              a.time === timeStr &&
+              (a.status === "PENDIENTE" || a.status === "CONFIRMADA"),
+          );
+
+          if ((blockRule || existingAppt) && bookingState.time === timeStr) {
+            bookingState.time = "";
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn";
+
+          if (blockRule) {
+            btn.classList.add("blocked");
+            btn.disabled = true;
+            btn.innerHTML = `<span>${timeStr}</span><span class="slot-status">No disp.</span>`;
+          } else if (existingAppt) {
+            btn.classList.add("taken");
+            btn.disabled = true;
+            btn.innerHTML = `<span>${timeStr}</span><span class="slot-status">${existingAppt.status === "CONFIRMADA" ? "Ocupado" : "Reservado"}</span>`;
+          } else {
+            if (bookingState.time === timeStr) btn.classList.add("active");
+            btn.innerHTML = `<span>${timeStr}</span><span class="slot-status text-success">Disponible</span>`;
+            btn.onclick = () => {
+              document
+                .querySelectorAll("#slotGrid .slot-btn")
+                .forEach((b) => b.classList.remove("active"));
+              btn.classList.add("active");
+              bookingState.time = timeStr;
+              updateBookingSummary();
+            };
+          }
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateBookingSummary() {
+        const el = document.getElementById("bookingSummaryText");
+        if (!bookingState.date || !bookingState.time) {
+          el.innerHTML = `${bookingState.vehicle} • ${bookingState.service}<br><span class="text-warning small">Elija uno de los horarios disponibles arriba</span>`;
+        } else {
+          el.innerHTML = `${bookingState.vehicle} • ${bookingState.service}<br><span class="text-success small"><i class="fas fa-calendar-check me-1"></i>${formatFriendlyDate(bookingState.date)} a las ${bookingState.time}</span>`;
+        }
+      }
+
+      async function submitBooking(e) {
+        e.preventDefault();
+        if (!bookingState.date || !bookingState.time) {
+          alert(
+            "Por favor seleccione una fecha y una hora disponible (8:00 AM, 10:00 AM, 1:00 PM o 3:00 PM).",
+          );
+          return;
+        }
+
+        const btn = document.getElementById("submitBookingBtn");
+        btn.disabled = true;
+        btn.innerHTML =
+          '<i class="fas fa-spinner fa-spin me-2"></i> Guardando cita en línea...';
+
+        // Verificar de nuevo antes de guardar para evitar doble reserva simultánea
+        await syncFromCloud();
+        const alreadyTaken = appointments.some(
+          (a) =>
+            a.date === bookingState.date &&
+            a.time === bookingState.time &&
+            (a.status === "PENDIENTE" || a.status === "CONFIRMADA"),
+        );
+        const alreadyBlocked = config.blocked.some(
+          (b) =>
+            b.date === bookingState.date &&
+            (b.time === "ALL" || b.time === bookingState.time),
+        );
+
+        if (alreadyTaken || alreadyBlocked) {
+          alert(
+            "Lo sentimos, ese horario acaba de ser ocupado o cerrado. Por favor elija otro turno disponible.",
+          );
+          btn.disabled = false;
+          btn.innerHTML =
+            '<i class="fas fa-check-circle me-2"></i> Confirmar Reserva en Línea';
+          return;
+        }
+
+        const ticketCode = "CH-" + Math.floor(1000 + Math.random() * 9000);
+        const appt = {
+          id: ticketCode,
+          createdAt: new Date().toISOString(),
+          vehicle: bookingState.vehicle,
+          service: bookingState.service,
+          date: bookingState.date,
+          time: bookingState.time,
+          name: document.getElementById("clientName").value.trim(),
+          phone: document.getElementById("clientPhone").value.trim(),
+          plate: document
+            .getElementById("clientPlate")
+            .value.trim()
+            .toUpperCase(),
+          bike: document.getElementById("clientBike").value.trim(),
+          notes: document.getElementById("clientNotes").value.trim(),
+          status: "PENDIENTE",
+        };
+
+        if (isFirebaseConfigured()) {
+          await fetch(`${cleanDbUrl()}/appointments/${appt.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(appt),
+          });
+        } else {
+          appointments.unshift(appt);
+          localStorage.setItem(
+            FALLBACK_STORAGE.APPTS,
+            JSON.stringify(appointments),
+          );
+        }
+
+        await syncFromCloud();
+
+        const waMessage = [
+          `Hola Charly, acabo de agendar una cita en línea en *Taller de Motocicletas Charly*:`,
+          `• *Boleta:* ${appt.id}`,
+          `• *Cliente:* ${appt.name}`,
+          `• *Vehículo:* ${appt.vehicle} (${appt.bike}${appt.plate ? " - Placa " + appt.plate : ""})`,
+          `• *Servicio:* ${appt.service}`,
+          `• *Fecha y Hora:* ${formatFriendlyDate(appt.date)} a las ${appt.time}`,
+          appt.notes ? `• *Detalle:* ${appt.notes}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        document.getElementById("ticketCodeDisplay").textContent =
+          `#${appt.id}`;
+        document.getElementById("ticketDetailsDisplay").innerHTML = `
+          <strong>${escapeHtml(appt.name)}</strong> — ${escapeHtml(appt.bike)}<br>
+          ${escapeHtml(appt.service)} • <strong>${formatFriendlyDate(appt.date)} (${appt.time})</strong>
+        `;
+        document.getElementById("ticketWhatsappBtn").href =
+          `https://wa.me/${WORKSHOP_PHONE}?text=${encodeURIComponent(waMessage)}`;
+        document.getElementById("ticketCalendarBtn").onclick = () =>
+          downloadCalendarReminder(appt);
+
+        document
+          .getElementById("bookingConfirmationBox")
+          .classList.remove("d-none");
+        bookingState.time = "";
+        updateBookingSummary();
+
+        btn.disabled = false;
+        btn.innerHTML =
+          '<i class="fas fa-check-circle me-2"></i> Confirmar Reserva en Línea';
+      }
+
+      function downloadCalendarReminder(appt) {
+        const [y, m, d] = appt.date.split("-").map(Number);
+        const match = appt.time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+        let hour = match ? parseInt(match[1], 10) : 8;
+        const min = match ? parseInt(match[2], 10) : 0;
+        const ampm = match ? match[3].toUpperCase() : "AM";
+        if (ampm === "PM" && hour < 12) hour += 12;
+        if (ampm === "AM" && hour === 12) hour = 0;
+
+        const pad = (n) => String(n).padStart(2, "0");
+        const startStr = `${y}${pad(m)}${pad(d)}T${pad(hour)}${pad(min)}00`;
+        const endStr = `${y}${pad(m)}${pad(d)}T${pad(hour + 1)}${pad(min)}00`;
+
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Taller de Motocicletas Charly//ES",
+          "BEGIN:VEVENT",
+          `UID:${appt.id}@tallercharly`,
+          `DTSTAMP:${startStr}`,
+          `DTSTART:${startStr}`,
+          `DTEND:${endStr}`,
+          `SUMMARY:Cita Taller Charly - ${appt.service} (${appt.id})`,
+          `DESCRIPTION:Vehículo: ${appt.vehicle} ${appt.bike}. Teléfono taller: +506 8321 3420.`,
+          "LOCATION:Taller de Motocicletas Charly, Costa Rica",
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], {
+          type: "text/calendar;charset=utf-8",
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Cita-Taller-Charly-${appt.id}.ics`;
+        link.click();
+      }
+
+      async function searchClientTicket() {
+        const q = document
+          .getElementById("lookupQueryInput")
+          .value.trim()
+          .toUpperCase();
+        const box = document.getElementById("lookupResultBox");
+        if (!q) return;
+
+        box.innerHTML = `<div class="small text-secondary">Buscando en la agenda en línea...</div>`;
+        await syncFromCloud();
+
+        const matches = appointments.filter(
+          (a) =>
+            a.id.toUpperCase().includes(q) ||
+            a.phone.replace(/\D/g, "").includes(q.replace(/\D/g, "")),
+        );
+
+        if (matches.length === 0) {
+          box.innerHTML = `<div class="alert alert-secondary small mb-0">No se encontraron boletas registradas con "${escapeHtml(q)}".</div>`;
+          return;
+        }
+
+        box.innerHTML = matches
+          .map(
+            (a) => `
+          <div class="p-3 rounded-3 mb-2" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="text-warning brand-font">#${a.id}</strong>
+              <span class="badge badge-${a.status.toLowerCase()}">${a.status}</span>
+            </div>
+            <div class="small text-white fw-semibold">${escapeHtml(a.service)} — ${escapeHtml(a.bike)}</div>
+            <div class="small text-secondary">${formatFriendlyDate(a.date)} a las ${a.time}</div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function renderPublicScheduleSummary() {
+        const activeDays = config.workDays.map((d) => DAY_NAMES[d]).join(", ");
+        document.getElementById("publicScheduleSummary").innerHTML = `
+          <p class="mb-2"><strong class="text-white">Días laborales:</strong> ${activeDays || "Consultar por WhatsApp"}</p>
+          <p class="mb-0"><strong class="text-white">Turnos diarios:</strong> ${config.slots.join(" • ")}</p>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+    </script>
+  </body>
+</html>
